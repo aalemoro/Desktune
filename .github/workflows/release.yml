@@ -35,7 +35,7 @@ jobs:
         run: |
           rm -rf /Applications/Desktune.app; hdiutil attach build/Desktune.dmg -nobrowse
           open /Volumes/Desktune/Desktune.app; sleep 5; screencapture -x /tmp/move.png || true
-          osascript -e 'tell application "System Events" to key code 36' || true
+          swiftc -O .github/scripts/pointer.swift -o /tmp/pointer; /tmp/pointer click 500 324
           sleep 6; pgrep -lf Desktune.app; ls -d /Applications/Desktune.app || echo "NOT MOVED"
           pkill -x Rota || true; hdiutil detach /Volumes/Desktune -force || true
       - name: Record
@@ -49,7 +49,7 @@ jobs:
           mkdir -p capture; cp /tmp/move.png capture/ 2>/dev/null || true
           cd capture; which ffmpeg || brew install -q ffmpeg >/dev/null 2>&1 || true
           [ -f recording.mov ] && ffmpeg -v error -y -i recording.mov -an -r 30 -c:v libx264 -crf 20 -pix_fmt yuv420p recording.mp4 && rm recording.mov
-          for f in *; do echo "-----BEGIN $f-----"; base64 -i "$f" -b 20000; echo "-----END $f-----"; done
+          for f in *; do case "$f" in *.wav) continue;; esac; echo "-----BEGIN $f-----"; base64 -i "$f" -b 20000; echo "-----END $f-----"; done
       - name: Publish
         if: inputs.publish
         env: { GH_TOKEN: "${{ github.token }}" }

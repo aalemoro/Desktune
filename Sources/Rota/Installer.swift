@@ -23,6 +23,9 @@ enum Installer {
         alert.informativeText = "It can then start with your Mac, and you can throw away the download."
         alert.addButton(withTitle: "Move to Applications")
         alert.addButton(withTitle: "Not Now")
+        // A background app is not always allowed to come forward: keep the
+        // question above the Finder window it was opened from.
+        alert.window.level = .floating
         NSApp.activate(ignoringOtherApps: true)
 
         guard alert.runModal() == .alertFirstButtonReturn else {

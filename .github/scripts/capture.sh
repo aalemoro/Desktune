@@ -6,6 +6,10 @@ OUT="$PWD/capture"; mkdir -p "$OUT"
 APP="$PWD/build/Desktune.app"
 ID=io.github.aalemoro.rota
 swiftc -O .github/scripts/pointer.swift -o /tmp/pointer
+timeout() { local t=$1; shift; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; }
+defaults write com.apple.dock autohide -bool true; killall Dock
+/tmp/pointer mode | tee /tmp/mode; SW=$(awk '/^size/{print $2}' /tmp/mode); SH=$(awk '/^size/{print $3}' /tmp/mode)
+osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$PWD/demo/wallpaper.jpg\""
 
 # The CI Mac has nobody to press Allow: grant this app the one permission it asks for.
 DB="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
@@ -19,8 +23,15 @@ defaults write com.apple.Music userWantsPlaybackNotifications -bool false
 open -a Music; sleep 12
 screencapture -x "$OUT/00-music.png"
 osascript -e 'tell application "System Events" to tell process "Music" to get name of every button of every window' || true
-osascript -e 'tell application "System Events" to key code 36' || true
-sleep 3
+osascript -e 'tell application "System Events" to tell process "Music" to get {position, size} of every window'
+# "Start Listening" sits in the lower middle of the welcome sheet
+read BX BY <<<"$(osascript -e 'tell application "System Events" to tell process "Music"
+set p to position of window 1
+set z to size of window 1
+return ((item 1 of p) + (item 1 of z) / 2 as integer as text) & " " & ((item 2 of p) + 548 - 0 as integer as text)
+end tell')"
+for dy in 0 -20 -40 -60 -80; do /tmp/pointer click $BX $((BY+dy)); sleep .4; done
+sleep 4; screencapture -x "$OUT/01-music.png"
 for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
   timeout 40 osascript -e "tell application \"Music\" to add POSIX file \"$PWD/demo/$s.m4a\"" ; sleep 1
 done
@@ -44,15 +55,15 @@ R "move?corner=center"; R dump; sleep 2; cat /tmp/rota_state.json
 read X Y W H <<<"$(python3 -c "import json;print(*[int(v) for v in json.load(open('/tmp/rota_state.json'))['captureRect']])")"
 CX=$((X+W/2)); CY=$((Y+H/2))
 snap() { rm -f /tmp/rota_snapshot.png; R snapshot; sleep 1.5; cp /tmp/rota_snapshot.png "$OUT/$1.png"; screencapture -x -R"$X,$Y,$W,$H" "$OUT/$1-screen.png"; }
-/tmp/pointer move 40 700; sleep 1; snap 10-idle
+/tmp/pointer move 60 $((SH-90)); sleep 1; snap 10-idle
 /tmp/pointer move $CX $CY; sleep 1; snap 11-hover
-R lyrics; sleep 2; /tmp/pointer move 40 700; sleep 1; snap 12-lyrics
+R lyrics; sleep 2; /tmp/pointer move 60 $((SH-90)); sleep 1; snap 12-lyrics
 R player; sleep 1
 screencapture -x "$OUT/13-desktop.png"
 /tmp/pointer rclick $CX $((Y+80)); sleep 1.5; screencapture -x "$OUT/14-menu.png"; osascript -e 'tell application "System Events" to key code 53'; sleep 1
 
 # Screen recording
-/tmp/pointer move 60 700
+/tmp/pointer move 60 $((SH-90))
 screencapture -x -v -V 34 "$OUT/recording.mov" &
 REC=$!; sleep 3
 /tmp/pointer move $CX $((CY-20)); sleep 2.5
