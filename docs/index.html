@@ -1,141 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Rota — a floating Apple Music widget for macOS</title>
-<meta name="description" content="Rota puts a beautiful, artwork-first Apple Music widget on your macOS desktop — synced lyrics, native widget behaviour, zero dependencies." />
-<meta property="og:title" content="Rota — Apple Music on your desktop" />
-<meta property="og:description" content="Artwork-first desktop widget for Apple Music with synced lyrics. Free & open source." />
-<meta property="og:image" content="https://aalemoro.github.io/Rota/player.png" />
-<link rel="icon" type="image/png" href="logo.png" />
-<style>
-  :root {
-    --bg0: #0b0e22;
-    --bg1: #171c3a;
-    --card: rgba(255, 255, 255, 0.05);
-    --line: rgba(255, 255, 255, 0.10);
-    --text: #f2f3f8;
-    --dim: rgba(242, 243, 248, 0.62);
-    --accent: #6b7cff;
-    --accent2: #3d8bff;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background:
-      radial-gradient(1100px 600px at 15% -5%, rgba(107, 124, 255, 0.16), transparent 60%),
-      radial-gradient(900px 500px at 95% 10%, rgba(61, 139, 255, 0.10), transparent 55%),
-      linear-gradient(180deg, var(--bg1), var(--bg0) 46%);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-  header { padding: 88px 0 40px; text-align: center; }
-  header img.logo { width: 108px; height: 108px; filter: drop-shadow(0 18px 40px rgba(0,0,0,0.5)); }
-  h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.02em; margin-top: 18px; }
-  .tagline { font-size: 20px; color: var(--dim); max-width: 560px; margin: 10px auto 0; }
-  .tagline em { color: var(--text); font-style: normal; font-weight: 600; }
-
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-  .btn {
-    display: inline-block; padding: 13px 26px; border-radius: 14px;
-    font-size: 15.5px; font-weight: 700; text-decoration: none; color: #fff;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    box-shadow: 0 10px 30px rgba(80, 110, 255, 0.35);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(80, 110, 255, 0.45); }
-  .btn.ghost {
-    background: var(--card); border: 1px solid var(--line); box-shadow: none; color: var(--text);
-  }
-  .brew {
-    margin: 22px auto 0; display: inline-block; text-align: left;
-    background: rgba(0, 0, 0, 0.45); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 18px; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13.5px;
-    color: #cdd5ff;
-  }
-  .brew span { color: #7d8ac9; user-select: none; }
-  .note { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
-
-  .shots { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; padding: 46px 0 8px; }
-  .shots img {
-    border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    border: 1px solid var(--line);
-  }
-  .shots .big { width: 330px; max-width: 88vw; }
-  .sizes { display: flex; gap: 18px; align-items: flex-end; justify-content: center; flex-wrap: wrap; padding: 26px 0 10px; }
-  .sizes img { border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); border: 1px solid var(--line); }
-  .caption { text-align: center; color: var(--dim); font-size: 14px; padding: 10px 0 30px; }
-
-  .features {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px; padding: 30px 0 20px;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
-  }
-  .card .emoji { font-size: 26px; }
-  .card h3 { font-size: 16.5px; margin: 8px 0 4px; }
-  .card p { font-size: 14px; color: var(--dim); }
-
-  .section-title { text-align: center; font-size: 30px; font-weight: 800; letter-spacing: -0.01em; padding-top: 40px; }
-
-  footer {
-    text-align: center; color: var(--dim); font-size: 13.5px;
-    padding: 54px 0 44px; border-top: 1px solid var(--line); margin-top: 60px;
-  }
-  footer a { color: #9fb0ff; text-decoration: none; }
-  @media (max-width: 640px) { h1 { font-size: 42px; } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktune: the music widget for your Mac desktop</title>
+<meta name="description" content="Desktune puts the album you're playing on your Mac desktop, with controls and synced lyrics. Works with the Music app. Free, for macOS 14 and later.">
+<meta property="og:title" content="Desktune: the music widget for your Mac desktop">
+<meta property="og:description" content="The album you're playing, on your desktop. Controls, synced lyrics, three sizes. Free for macOS 14 and later.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://desktune.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B4B5A">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="fonts/handjet.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
 
-    <header>
-      <img class="logo" src="logo.png" alt="Rota app icon" />
-      <h1>Rota</h1>
-      <p class="tagline">Apple&nbsp;Music, living on your desktop. An <em>artwork-first</em> widget with synced lyrics — free, native and open source. <em>rota</em>&nbsp;· Latin for “wheel”.</p>
-      <div class="cta">
-        <a class="btn" href="https://github.com/aalemoro/Rota/releases/latest">⬇︎&nbsp; Download for macOS</a>
-        <a class="btn ghost" href="https://github.com/aalemoro/Rota">View on GitHub</a>
-      </div>
-      <div style="text-align:center">
-        <code class="brew"><span>$</span> brew install --cask aalemoro/tap/rota --no-quarantine</code>
-        <p class="note">macOS 14+ · unzip &amp; drag to Applications also works — first launch: right-click → Open</p>
-      </div>
-    </header>
+<nav class="menubar" aria-label="Main">
+  <a class="brand" href="#top"><svg class="note" viewBox="0 0 11 13" aria-hidden="true"></svg>Desktune</a>
+  <a class="opt" href="#lyrics">Lyrics</a>
+  <a class="opt" href="#desktop">Desktop</a>
+  <a class="opt" href="#keys">Shortcuts</a>
+  <a class="opt" href="#install">Install</a>
+  <span class="grow"></span>
+  <button class="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound off</span></button>
+  <time class="clock opt" aria-hidden="true"></time>
+</nav>
 
-    <div class="shots">
-      <img class="big" src="player.png" alt="Rota player with album artwork, seek bar and transport controls" />
-      <img class="big" src="lyrics.png" alt="Rota synced lyrics mode" />
-    </div>
-
-    <div class="sizes">
-      <img src="size-large-idle.png" width="230" alt="Large widget at rest — pure album art" />
-      <img src="size-medium.png" width="230" alt="Medium widget" />
-      <img src="size-small.png" width="115" alt="Small widget" />
-    </div>
-    <p class="caption">Three native sizes. At rest, every one of them is pure album art — controls fade in on hover.</p>
-
-    <h2 class="section-title">Why you'll keep it on screen</h2>
-    <div class="features">
-      <div class="card"><div class="emoji">🎨</div><h3>The cover is the interface</h3><p>Edge-to-edge artwork melting into frosted glass, exactly like Apple Music's MiniPlayer — and when your mouse is away, it's just the album, like a photo widget.</p></div>
-      <div class="card"><div class="emoji">🎤</div><h3>Synced lyrics</h3><p>Karaoke-style highlighting that scrolls with the song, via the open LRCLIB database. Click any line to jump right there.</p></div>
-      <div class="card"><div class="emoji">🧲</div><h3>Behaves like a real widget</h3><p>Sits above the wallpaper under your windows, snaps into the native widget grid, comes in the three official sizes, survives reboots.</p></div>
-      <div class="card"><div class="emoji">🧩</div><h3>Gallery widget included</h3><p>A true WidgetKit widget you add from right-click&nbsp;→ Edit&nbsp;Widgets, with working play/pause and skip buttons.</p></div>
-      <div class="card"><div class="emoji">⌨️</div><h3>Fast to drive</h3><p>Keyboard shortcuts, a draggable seek bar, and a scriptable <code>rota://</code> URL scheme for Raycast, Shortcuts and friends.</p></div>
-      <div class="card"><div class="emoji">🔒</div><h3>Private by design</h3><p>No account, no analytics. Only track metadata leaves your Mac — to fetch lyrics and missing covers over HTTPS.</p></div>
-    </div>
-
-    <footer>
-      <p><a href="https://github.com/aalemoro/Rota">GitHub</a> · <a href="https://github.com/aalemoro/Rota/releases">Releases</a> · MIT License</p>
-      <p style="margin-top:6px">Made with Swift by <a href="https://github.com/aalemoro">Alessandro Gaudio</a>. Album artwork belongs to its copyright holders.</p>
-    </footer>
-
+<main id="main">
+<section class="hero" id="top">
+  <canvas class="mosaic" aria-hidden="true"></canvas>
+  <div class="pitch">
+    <h1>The music widget for your Mac desktop</h1>
+    <p>Desktune puts the album you're playing on your desktop, where your other widgets live. Skip a song, sing along, get back to work.</p>
+    <p class="cta"><a class="btn" href="#install" data-download>Download for Mac</a> <button class="btn line" type="button" data-sound>Hear the demo</button></p>
+    <p class="fine">Free. For macOS 14 and later, with the Music app.</p>
   </div>
+  <div class="stage" id="hero-stage"></div>
+  <p class="hint"><span class="hint-mouse">This one works. Point at it, drag it, right-click it.</span><button type="button" class="textbtn hint-touch" data-menu>Open its menu</button></p>
+</section>
+
+<section class="rest">
+  <div class="rest-copy">
+    <h2>When you're not using it, it's a cover</h2>
+    <p>No title, no buttons, no player pretending to be furniture. Move the pointer over the artwork and the controls fade in. Move away and they're gone.</p>
+  </div>
+  <div class="rest-demo" id="rest-demo"><svg class="cursor" viewBox="0 0 24 34" aria-hidden="true"><path d="M2 2v25l6.2-5.6 4 9.4 4.4-1.9-4-9.2h8.4z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+</section>
+
+<section class="lyrics" id="lyrics">
+  <div class="lyrics-head">
+    <h2>Lyrics that keep up</h2>
+    <p>Press <kbd>L</kbd> and the cover turns into the words, line by line, in time with the song. Click a line to jump there. They come from <a href="https://lrclib.net">LRCLIB</a>, an open lyrics library, so there is no account to make.</p>
+  </div>
+  <div class="bigwords" aria-label="Lyrics of the demo song"><ol></ol></div>
+</section>
+
+<section class="desktop" id="desktop">
+  <div class="desktop-head">
+    <h2>It lives on the desktop, the way widgets do</h2>
+    <p class="says" aria-live="polite">Drag it and it settles into the same grid as Apple's own widgets.</p>
+  </div>
+  <div class="tools" role="toolbar" aria-label="Try the widget">
+    <div class="seg" role="group" aria-label="Size"><button type="button" data-size="small">Small</button><button type="button" data-size="medium">Medium</button><button type="button" data-size="large" aria-pressed="true">Large</button></div>
+    <div class="seg" role="group" aria-label="Windows"><button type="button" data-pin="0" aria-pressed="true">Behind windows</button><button type="button" data-pin="1">Above windows</button></div>
+    <div class="seg" role="group" aria-label="Music app"><button type="button" data-music="1" aria-pressed="true">Music open</button><button type="button" data-music="0">Quit Music</button></div>
+  </div>
+  <div class="screen" id="screen">
+    <canvas class="mosaic" aria-hidden="true"></canvas>
+    <div class="slots" aria-hidden="true"></div>
+    <div class="win" aria-hidden="true">
+      <div class="win-bar"><i></i><i></i><i></i><span>Thesis, final, final 3</span></div>
+      <div class="win-body"><b>Chapter 2</b><p>In which the author opens a document, puts on an album, and admires the cover for eleven minutes.</p><p>The remaining sections are left as an exercise for tomorrow morning.</p><p class="caret">It was at this point that</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="keys" id="keys">
+  <div class="keys-copy">
+    <h2>Hands on the keyboard</h2>
+    <p>Click the widget once and these work. They work on this page too.</p>
+  </div>
+  <div class="caps">
+    <button type="button" data-key=" " class="k-space"><b>space</b><span>Play or pause</span></button>
+    <button type="button" data-key="ArrowLeft"><b>←</b><span>Previous</span></button>
+    <button type="button" data-key="ArrowRight"><b>→</b><span>Next</span></button>
+    <button type="button" data-key="ArrowUp"><b>↑</b><span>Louder</span></button>
+    <button type="button" data-key="ArrowDown"><b>↓</b><span>Quieter</span></button>
+    <button type="button" data-key="l"><b>L</b><span>Lyrics</span></button>
+    <button type="button" data-key="f"><b>F</b><span>Favourite</span></button>
+  </div>
+  <div class="links">
+    <p>Prefer Shortcuts, Raycast or a script? Every action is also a link you can open.</p>
+    <pre><code>open "desktune://playpause"
+open "desktune://lyrics"
+open "desktune://size?value=small"
+open "desktune://move?corner=topleft"</code></pre>
+  </div>
+</section>
+<!--RECORDING-->
+<section class="more">
+  <h2>Small things, done properly</h2>
+  <dl>
+    <div><dt>Close Music, keep the cover</dt><dd>The last album stays on the desktop. One click opens Music and picks the song up where you left it.</dd></div>
+    <div><dt>The controls you'd expect</dt><dd>Play, skip, a seek bar you can drag, shuffle, repeat, volume and the favourite star.</dd></div>
+    <div><dt>No missing covers</dt><dd>When a streamed song arrives without artwork, Desktune finds it in Apple's catalogue.</dd></div>
+    <div><dt>A second widget in the gallery</dt><dd>Right-click the desktop, choose Edit Widgets, and add Now Playing next to your calendar.</dd></div>
+    <div><dt>There after every restart</dt><dd>It starts with your Mac and stays out of the Dock and the menu bar.</dd></div>
+    <div><dt>Nothing to sign in to</dt><dd>No account, no tracking. Song details go out only to look up lyrics and missing covers. <a href="privacy.html">Privacy</a></dd></div>
+  </dl>
+</section>
+
+<section class="install" id="install">
+  <h2>On your desktop in a minute</h2>
+  <div class="seg tabs" role="tablist" aria-label="Ways to install">
+    <button type="button" role="tab" id="t-dmg" aria-controls="p-dmg" aria-selected="true">Download</button>
+    <button type="button" role="tab" id="t-term" aria-controls="p-term" aria-selected="false" tabindex="-1">One line in Terminal</button>
+  </div>
+  <div id="p-dmg" role="tabpanel" aria-labelledby="t-dmg">
+    <ol class="steps">
+      <li><h3>Download it</h3><p><a class="btn" href="download/Desktune.dmg" download>Download Desktune</a></p><p class="fine">Version 2.4, 1.6 MB. Apple silicon and Intel.</p></li>
+      <li><h3>Drag it into Applications</h3><div class="dragdemo" aria-hidden="true"><img src="logo.png" alt="" width="84" height="84"><svg viewBox="0 0 84 84" width="84" height="84"><path d="M6 20q0-6 6-6h19l7 8h34q6 0 6 6v38q0 6-6 6H12q-6 0-6-6z" fill="currentColor" opacity=".9"/><path d="M42 32l13 24H29z" fill="none" stroke="var(--field)" stroke-width="5" stroke-linejoin="round"/></svg></div></li>
+      <li><h3>Open it and press Allow</h3><p>macOS asks once if Desktune may control Music. That's how it knows what's playing.</p></li>
+    </ol>
+    <details class="gate"><summary>macOS says it can't check Desktune. What now?</summary><p>That's expected the first time: this version isn't notarized by Apple yet. Close the message, open System Settings, choose Privacy &amp; Security, scroll down and press Open Anyway. You do this once. The Terminal install skips it.</p></details>
+  </div>
+  <div id="p-term" role="tabpanel" aria-labelledby="t-term" hidden>
+    <p>Open Terminal, paste this, press Return. It downloads Desktune, puts it in Applications and opens it.</p>
+    <div class="cmd"><code>curl -fsSL https://desktune.vercel.app/install.sh | bash</code><button type="button" class="copy">Copy</button></div>
+    <p class="fine">You can <a href="install.sh">read the script</a> first. It's short.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Before you ask</h2>
+  <div>
+    <details><summary>Does it work with Spotify?</summary><p>Not today. Desktune talks to the Music app that comes with your Mac.</p></details>
+    <details><summary>Do I need an Apple Music subscription?</summary><p>No. Anything the Music app can play works, including songs you own.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing. There is no trial and no paid version.</p></details>
+    <details><summary>I hid it. How do I get it back?</summary><p>Open Desktune again from Spotlight or Applications. The widget comes back where it was.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the widget, choose Quit Desktune, then drag the app from Applications to the Trash.</p></details>
+    <details><summary>Can I buy the songs on this page?</summary><p>Sadly no. The songs, bands, covers and lyrics were invented for this demo.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="bye">Put a record on.</p>
+  <p><a class="btn" href="download/Desktune.dmg" download>Download for Mac</a></p>
+  <p class="fine"><a href="privacy.html">Privacy</a> Desktune is an independent app and is not affiliated with Apple. Apple Music, Mac and macOS are trademarks of Apple Inc.</p>
+</footer>
+<script src="songs.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="design/logo.png" width="128" alt="Rota icon" />
+  <img src="design/logo.png" width="128" alt="Desktune icon" />
 </p>
 
-<h1 align="center">Rota</h1>
+<h1 align="center">Desktune</h1>
 
 <p align="center">
-  A floating Apple&nbsp;Music widget for macOS — artwork-first, with synced lyrics.<br/>
-  <em>rota</em> · Latin for "wheel"
+  The music widget for your Mac desktop: album art, controls and synced lyrics.<br/>
+  <em>Formerly Rota.</em>
 </p>
 
 <p align="center">
@@ -17,27 +17,19 @@
 </p>
 
 <p align="center">
-  🌐 <a href="https://aalemoro.github.io/Rota/"><strong>aalemoro.github.io/Rota</strong></a>
+  🌐 <a href="https://desktune.vercel.app"><strong>desktune.vercel.app</strong></a>, with a widget you can try in the browser
 </p>
 
 ---
 
 <p align="center">
-  <img src="docs/player.png" width="340" alt="Rota player" />
+  <img src="docs/shots/hover.png" width="340" alt="Desktune with the pointer over it: title, seek bar and controls" />
   &nbsp;&nbsp;
-  <img src="docs/lyrics.png" width="340" alt="Rota lyrics mode" />
+  <img src="docs/shots/lyrics.png" width="340" alt="Desktune showing synced lyrics" />
 </p>
+<p align="center"><em>The real app, recorded in CI. The songs, covers and lyrics were invented for the demo (<code>demo/</code>).</em></p>
 
-<p align="center">
-  <img src="docs/size-large-idle.png" width="230" alt="Large widget at rest" />
-  &nbsp;
-  <img src="docs/size-medium.png" width="230" alt="Medium widget" />
-  &nbsp;
-  <img src="docs/size-small.png" width="115" alt="Small widget" />
-</p>
-<p align="center"><em>Three native sizes. At rest, every one of them is pure album art — controls fade in on hover.</em></p>
-
-**Rota** puts a small, beautiful now-playing widget on your desktop. The album
+**Desktune** puts a small, beautiful now-playing widget on your desktop. The album
 cover fills the whole card, melting into frosted glass behind the controls —
 and one click flips it into a karaoke-style **synced lyrics** view. It floats
 above your windows (or below, your call), follows you across Spaces, and stays
@@ -48,7 +40,7 @@ out of the Dock.
 - 🎨 **Artwork-first design** — the cover *is* the interface, with a progressive
   blur and scrim exactly like Apple Music's MiniPlayer. At rest it shows
   *only* the album art; every control fades in on hover.
-- 🧩 **Gallery widget included** — a real WidgetKit widget (*Rota → Now
+- 🧩 **Gallery widget included** — a real WidgetKit widget (*Desktune → Now
   Playing*) you add from right-click on the desktop → **Edit Widgets**, in
   three sizes with working transport buttons.
 - 🎛 **Full transport** — play/pause, next/previous, a draggable seek bar with
@@ -63,7 +55,7 @@ out of the Dock.
   everything instead. Visible on every Space either way.
 - 🧊 **Static, like a real widget** — its position is locked by default so a
   stray drag never moves it. Relocate with **⌘-drag**, the menu, or
-  `rota://move`.
+  `desktune://move`.
 - ⌨️ **Keyboard shortcuts** — click the widget, then:
   `space` play/pause · `←`/`→` previous/next · `↑`/`↓` volume · `L` lyrics ·
   `F` favourite · `esc` close lyrics / hide.
@@ -71,79 +63,70 @@ out of the Dock.
   footprints as macOS's own widgets), switched from the right-click menu.
   Drag the widget and it **snaps into the native widget grid**.
 - 🖼 **Covers always load** — local artwork first; if a streaming track
-  exposes none, Rota resolves it from Apple's catalogue automatically.
+  exposes none, Desktune resolves it from Apple's catalogue automatically.
 - 👻 **Alive even when Music is closed** — the widget keeps showing the last
   album cover; hover reveals a Resume button that reopens Music and picks up
   where you left off, in one click.
 - 🫥 **Chrome-free, like a real widget** — no Dock icon, no menu bar item, no
-  window buttons. Everything lives in the right-click menu; launch Rota
+  window buttons. Everything lives in the right-click menu; launch Desktune
   again (Spotlight) to bring the widget back after hiding it.
 - 🪶 **Native and tiny** — pure Swift + SwiftUI, zero third-party dependencies,
-  no Electron, ~2 MB on disk.
+  no Electron, about 4 MB on disk.
 
 ## 📦 Install
 
-> Rota controls the **Music app**, so it works with your Apple Music
+> Desktune controls the **Music app**, so it works with an Apple Music
 > subscription *and* with a local library. Nothing to sign into.
 
-### Option 1 — Download the app (easiest)
+### Option 1 — Download
 
-1. Grab **`Rota-x.y.z-macOS.zip`** from the
-   [latest release](https://github.com/aalemoro/Rota/releases/latest).
-2. Unzip it and drag **Rota.app** into **Applications**.
-3. First launch: **right-click → Open** (the build is ad-hoc signed, so macOS
-   asks once). Alternatively, clear the quarantine flag yourself:
+1. Get [**Desktune.dmg**](https://github.com/aalemoro/Rota/releases/latest/download/Desktune.dmg) and open it.
+2. Drag **Desktune** into **Applications** and open it.
+3. The build is not notarized yet, so macOS blocks it the first time: **System
+   Settings → Privacy & Security → Open Anyway**.
+4. Click **Allow** when macOS asks if Desktune may control Music. Done. 🎉
 
-   ```bash
-   # Tells Gatekeeper you trust the app you just downloaded
-   xattr -dr com.apple.quarantine /Applications/Rota.app
-   ```
+### Option 2 — One line in Terminal
 
-4. Click **Allow** when macOS asks if Rota may control Music. Done. 🎉
-
-### Option 2 — Homebrew
+Downloads the finished app, checks its signature, puts it in Applications and
+opens it. No security message to dismiss, no developer tools needed:
 
 ```bash
-# --no-quarantine spares the right-click → Open dance (the build is ad-hoc signed)
-brew install --cask aalemoro/tap/rota --no-quarantine
+curl -fsSL https://desktune.vercel.app/install.sh | bash
 ```
 
-### Option 3 — One command
-
-Builds from source and installs into Applications automatically:
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/aalemoro/Rota/main/scripts/install.sh)"
-```
-
-### Option 4 — Build from source
+### Option 3 — Build from source
 
 Requires Apple's Command Line Tools (`xcode-select --install`). No Xcode
-project, no signing setup — it's a plain Swift package:
+project, no signing setup, just a Swift package:
 
 ```bash
 # 1. Get the code
 git clone https://github.com/aalemoro/Rota.git
 cd Rota
 
-# 2. Compile and assemble Rota.app into ./build
+# 2. Compile and assemble Desktune.app into ./build
 make app
 
 # 3. Copy it into /Applications (falls back to ~/Applications)
 make install
 
-# — or just build & launch it in place:
+# or just build and launch it in place:
 make run
 ```
 
-Other useful targets:
+Other targets:
 
 ```bash
-make zip     # package build/Rota-x.y.z-macOS.zip for distribution
-make clean   # remove all build products
+make dmg      # build/Desktune.dmg, the app beside a shortcut to Applications
+make zip      # build/Desktune.zip, what the one-line installer downloads
+make clean    # remove all build products
+
+# A build that opens with a plain double click (needs a Developer ID certificate)
+make notarize SIGN_ID="Developer ID Application: …" NOTARY_PROFILE=desktune
 ```
 
-## 🕹 Using Rota
+## 🕹 Using Desktune
 
 | You want to… | Do this |
 |---|---|
@@ -153,37 +136,37 @@ make clean   # remove all build products
 | Lyrics mode | Hover → 💬 button, or press `L`, or right-click → *Show Lyrics* |
 | Jump inside a song | Drag the seek bar, or click a lyrics line |
 | Bring it above your windows | Hover → 📌 pin (click again to send it back to the desktop) |
-| Hide / bring back | Right-click → *Hide Rota* (or `esc`) · open **Rota** from Spotlight to bring it back |
+| Hide / bring back | Right-click → *Hide Desktune* (or `esc`) · open **Desktune** from Spotlight to bring it back |
 | Start at login | Right-click → *Start at Login* (on by default after first launch) |
 
-### ⚡ Scripting (`rota://` URLs)
+### ⚡ Scripting (`desktune://` URLs)
 
-Rota answers to URL commands, so you can wire it into Raycast, Shortcuts,
+Desktune answers to URL commands (`rota://` still works too), so you can wire it into Raycast, Shortcuts,
 aliases — anything that can `open` a URL:
 
 ```bash
-open "rota://playpause"   # toggle playback        rota://next · rota://previous
-open "rota://lyrics"      # open lyrics mode       rota://player closes it
-open "rota://toggle"      # show / hide the widget rota://favorite ⭐ the song
-open "rota://dump"        # write player state to /tmp/rota_state.json (JSON)
-open "rota://snapshot"    # save a PNG of the widget to /tmp/rota_snapshot.png
-open "rota://move?corner=topleft&margin=40"   # park it in a corner
-open "rota://move?x=60&y=80"                  # or at exact coordinates
+open "desktune://playpause"   # toggle playback        desktune://next · desktune://previous
+open "desktune://lyrics"      # open lyrics mode       desktune://player closes it
+open "desktune://toggle"      # show / hide the widget desktune://favorite ⭐ the song
+open "desktune://dump"        # write player state to /tmp/rota_state.json (JSON)
+open "desktune://snapshot"    # save a PNG of the widget to /tmp/rota_snapshot.png
+open "desktune://move?corner=topleft&margin=40"   # park it in a corner
+open "desktune://move?x=60&y=80"                  # or at exact coordinates
 ```
 
 ## 🔒 Privacy & permissions
 
-- Rota needs **one** permission: *Automation → Music* (macOS asks on first
+- Desktune needs **one** permission: *Automation → Music* (macOS asks on first
   launch). That's how it reads what's playing and presses play for you.
 - Lyrics lookups send only **title, artist, album and duration** to
   [LRCLIB](https://lrclib.net) over HTTPS — no account, no keys, no tracking.
   Results are cached locally in `~/Library/Caches/Rota`.
-- When a streaming track has no local artwork, Rota asks Apple's public
+- When a streaming track has no local artwork, Desktune asks Apple's public
   **iTunes Search API** for the cover (artist + album only, HTTPS).
 - Nothing else ever leaves your Mac. No analytics, no other network calls.
 
 If you denied the permission by accident:
-**System Settings → Privacy & Security → Automation → Rota → enable Music** —
+**System Settings → Privacy & Security → Automation → Desktune → enable Music** —
 or run:
 
 ```bash
@@ -207,6 +190,7 @@ tccutil reset AppleEvents io.github.aalemoro.rota
 Sources/Rota
 ├── main.swift              app entry
 ├── AppDelegate.swift       floating panel, menu bar, shortcuts
+├── Installer.swift         offers to move the app into Applications
 ├── Player
 │   ├── MusicBridge.swift   Apple Events bridge (state, commands, artwork)
 │   └── PlayerStore.swift   observable state, polling, optimistic actions
@@ -222,17 +206,17 @@ Sources/Rota
 
 | Symptom | Fix |
 |---|---|
-| "Music isn't running" card | Click **Open Music** — Rota never launches Music behind your back |
+| "Music isn't running" card | Click **Open Music** — Desktune never launches Music behind your back |
 | Controls do nothing | Grant the Automation permission (see above) |
 | No lyrics for a song | LRCLIB simply may not have them — the words view falls back or tells you |
-| "Rota can't be opened" on first launch | Right-click → **Open**, or the `xattr` command in the install section |
-| Widget vanished | Open **Rota** from Spotlight / Launchpad — the widget pops right back |
+| macOS can't check Desktune on first launch | System Settings → Privacy & Security → **Open Anyway**, or use the one-line install |
+| Widget vanished | Open **Desktune** from Spotlight / Launchpad — the widget pops right back |
 
 ## 🗺 Roadmap
 
 - 📱 iOS companion widget (WidgetKit + App Intents)
 - 🟢 Spotify as a second, auto-detected source
-- 🖼 Notarized DMG releases
+- 🔏 Notarized releases
 - 🏪 Mac App Store build (sandbox + scripting-targets entitlement)
 
 ## 📄 License

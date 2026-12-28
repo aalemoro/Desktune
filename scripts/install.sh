@@ -5,7 +5,7 @@
 #
 set -euo pipefail
 
-ZIP_URL="${DESKTUNE_ZIP:-https://github.com/aalemoro/Rota/releases/latest/download/Desktune.zip}"
+ZIP_URL="${DESKTUNE_ZIP:-https://desktune.vercel.app/download/Desktune.zip}"
 BUNDLE_ID="io.github.aalemoro.rota"
 
 say()  { printf '%s\n' "$*"; }
