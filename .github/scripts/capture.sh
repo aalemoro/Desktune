@@ -3,7 +3,8 @@
 # Everything ends up in capture/ (PNG stills and a screen recording).
 set -x
 OUT="$PWD/capture"; mkdir -p "$OUT"
-APP="$PWD/build/Desktune.app"
+APP=/Applications/Desktune.app   # installed by the step before
+[ -d "$APP" ] || cp -R build/Desktune.app /Applications/
 ID=io.github.aalemoro.rota
 swiftc -O .github/scripts/pointer.swift -o /tmp/pointer
 timeout() { local t=$1; shift; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; }
@@ -50,14 +51,14 @@ for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
 done
 play() { timeout 30 osascript -e "tell application \"Music\" to play (first track of library playlist 1 whose name is \"$1\")" -e 'delay 1' -e "tell application \"Music\" to set player position to $2"; }
 timeout 20 osascript -e 'tell application "Music" to set sound volume to 60'
-play "Night Swim, No Moon" 30; sleep 3
+play "Night Swim, No Moon" 12; sleep 3
 timeout 20 osascript -e 'tell application "Music" to return {player state as text, player position, name of current track}'
 
 defaults write $ID didShowWelcome -bool true; defaults write $ID showWelcomeAtLaunch -bool false; defaults write $ID didSetupLoginItem -bool true
 open "$APP"; sleep 6
 osascript -e 'tell application "System Events" to set visible of process "Music" to false' || true
 osascript -e 'tell application "System Events" to set visible of process "Terminal" to false' || true
-R() { open "desktune://$1"; }
+R() { open -a "$APP" "desktune://$1"; }
 R "move?corner=center"; R dump; sleep 2; cat /tmp/rota_state.json
 read X Y W H <<<"$(python3 -c "import json;print(*[int(v) for v in json.load(open('/tmp/rota_state.json'))['captureRect']])")"
 CX=$((X+W/2)); CY=$((Y+H/2))
@@ -70,8 +71,9 @@ screencapture -x "$OUT/13-desktop.png"
 /tmp/pointer rclick $CX $((Y+80)); sleep 1.5; screencapture -x "$OUT/14-menu.png"; osascript -e 'tell application "System Events" to key code 53'; sleep 1
 
 # Screen recording
+play "Night Swim, No Moon" 24
 /tmp/pointer move 60 $((SH-90))
-screencapture -x -v -V 34 "$OUT/recording.mov" &
+screencapture -x -C -v -V 36 "$OUT/recording.mov" &
 REC=$!; sleep 3
 /tmp/pointer move $CX $((CY-20)); sleep 2.5
 R next; sleep 3.5; R next; sleep 3.5; R next; sleep 3
