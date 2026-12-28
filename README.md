@@ -80,6 +80,8 @@ out of the Dock.
 
 ### Option 1 — Download
 
+<img src="docs/shots/dmg.png" width="420" alt="The disk image: drag the note into Applications" />
+
 1. Get [**Desktune.dmg**](https://github.com/aalemoro/Desktune/releases/latest/download/Desktune.dmg) and open it.
 2. Drag **Desktune** into **Applications** and open it.
 3. The build is not notarized yet, so macOS blocks it the first time: **System
