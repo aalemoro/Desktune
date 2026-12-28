@@ -46,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var cancellables = Set<AnyCancellable>()
     private var snapWork: DispatchWorkItem?
     private var suppressSnap = false
+    private var pendingURLs: [URL] = []
 
     /// The native desktop-widget grid, measured from macOS's own widgets:
     /// slots start 8 pt from the left, 41 pt from the top, on a 180 pt pitch.
@@ -78,6 +79,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setUpMainMenu()
         setUpPanel()
         store.start()
+        pendingURLs.forEach(handle)
+        pendingURLs = []
 
         // Rota's widget lives behind every window, so a silent launch looks
         // like nothing happened. Greet the user the first time (and after,
@@ -200,6 +203,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // MARK: - rota:// URL scheme (scripting & automation)
 
     func application(_ application: NSApplication, open urls: [URL]) {
+        // A link can be what launches the app: hold it until the widget exists.
+        guard panel != nil else { pendingURLs += urls; return }
         for url in urls { handle(url) }
     }
 

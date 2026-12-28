@@ -62,7 +62,7 @@ play "Night Swim, No Moon" 12; sleep 3
 timeout 20 osascript -e 'tell application "Music" to return {player state as text, player position, name of current track}'
 
 defaults write $ID didShowWelcome -bool true; defaults write $ID showWelcomeAtLaunch -bool false; defaults write $ID didSetupLoginItem -bool true
-open "$APP"; sleep 6
+open --stderr /tmp/app.err --stdout /tmp/app.out "$APP"; sleep 6
 osascript -e 'tell application "System Events" to set visible of process "Music" to false' || true
 osascript -e 'tell application "System Events" to set visible of process "Terminal" to false' || true
 R() { open -a "$APP" "desktune://$1"; }
@@ -73,6 +73,9 @@ snap() { rm -f /tmp/rota_snapshot.png; R snapshot; sleep 1.5; cp /tmp/rota_snaps
 /tmp/pointer move 60 $((SH-90)); sleep 1; snap 10-idle
 /tmp/pointer move $CX $CY; sleep 1; snap 11-hover
 R lyrics; sleep 2; /tmp/pointer move 60 $((SH-90)); sleep 1; snap 12-lyrics
+pgrep -lx Rota || echo "CRASH app gone after lyrics"
+sed 's/^/CRASH err /' /tmp/app.err | tail -20
+log show --last 40s --style compact --predicate '(process == "Rota" AND messageType >= 16) OR (process == "launchd" AND eventMessage CONTAINS "aalemoro.rota") OR (eventMessage CONTAINS "aalemoro.rota" AND eventMessage CONTAINS "exit") OR (process == "ReportCrash")' | sed 's/^/CRASH log /' | tail -60
 R player; sleep 1
 screencapture -x "$OUT/13-desktop.png"
 /tmp/pointer rclick $CX $((Y+80)); sleep 1.5; screencapture -x "$OUT/14-menu.png"; osascript -e 'tell application "System Events" to key code 53'; sleep 1
