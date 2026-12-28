@@ -38,6 +38,14 @@ jobs:
           swiftc -O .github/scripts/pointer.swift -o /tmp/pointer; /tmp/pointer click 500 324
           sleep 6; pgrep -lf Desktune.app; ls -d /Applications/Desktune.app || echo "NOT MOVED"
           pkill -x Rota || true; hdiutil detach /Volumes/Desktune -force || true
+      - name: Publish
+        if: inputs.publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V="$(sed -n 's/^VERSION *= *//p' Makefile)"
+          gh release view "v$V" >/dev/null 2>&1 && { echo "v$V is already out"; exit 0; }
+          gh release create "v$V" build/Desktune.dmg build/Desktune.zip --target "$GITHUB_SHA" \
+            --title "Desktune $V" --notes-file .github/release-notes.md
       - name: Record
         if: inputs.capture
         continue-on-error: true
@@ -47,14 +55,5 @@ jobs:
         if: inputs.capture
         run: |
           mkdir -p capture; cp /tmp/move.png capture/ 2>/dev/null || true
-          cd capture; which ffmpeg || brew install -q ffmpeg >/dev/null 2>&1 || true
-          [ -f recording.mov ] && ffmpeg -v error -y -i recording.mov -an -r 30 -c:v libx264 -crf 20 -pix_fmt yuv420p recording.mp4 && rm recording.mov
+          cd capture
           for f in *; do case "$f" in *.wav) continue;; esac; echo "-----BEGIN $f-----"; base64 -i "$f" -b 20000; echo "-----END $f-----"; done
-      - name: Publish
-        if: inputs.publish
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          V="$(sed -n 's/^VERSION *= *//p' Makefile)"
-          gh release view "v$V" >/dev/null 2>&1 && { echo "v$V is already out"; exit 0; }
-          gh release create "v$V" build/Desktune.dmg build/Desktune.zip --target "$GITHUB_SHA" \
-            --title "Desktune $V" --notes-file .github/release-notes.md
