@@ -19,7 +19,7 @@ APP_CERT="${APP_CERT:-$(find_id 'Apple Distribution')}"
 [[ -z "$APP_CERT" ]] && APP_CERT="$(find_id '3rd Party Mac Developer Application')"
 PKG_CERT="${PKG_CERT:-$(find_id_pkg 'Mac Developer Installer')}"
 
-APP="build/Rota.app"
+APP="build/Desktune.app"
 APPEX="$APP/Contents/PlugIns/RotaWidgetExtension.appex"
 PROFILE_APP="${PROFILE_APP:-profiles/Rota_MAS.provisionprofile}"
 PROFILE_WIDGET="${PROFILE_WIDGET:-profiles/RotaWidget_MAS.provisionprofile}"
@@ -57,7 +57,7 @@ codesign --verify --deep --strict --verbose=2 "$APP"
 codesign -d --entitlements - "$APP" | head -40
 
 echo "▶︎ pkg…"
-rm -f build/Rota.pkg
-productbuild --component "$APP" /Applications --sign "$PKG_CERT" build/Rota.pkg
+rm -f build/Desktune.pkg
+productbuild --component "$APP" /Applications --sign "$PKG_CERT" build/Desktune.pkg
 
-echo "✅ build/Rota.pkg pronto — aprilo con Transporter.app (Deliver) per l'upload."
+echo "✅ build/Desktune.pkg pronto — aprilo con Transporter.app (Deliver) per l'upload."

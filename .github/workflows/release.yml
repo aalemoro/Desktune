@@ -1,0 +1,59 @@
+name: Release
+
+# Started by hand. Builds the universal app, the disk image and the zip;
+# with "publish" it also creates the GitHub release the website links to.
+on:
+  workflow_dispatch:
+    inputs:
+      publish: { type: boolean, default: false, description: Create the GitHub release }
+      capture: { type: boolean, default: false, description: Record the app with the demo songs }
+      runner: { type: string, default: macos-15 }
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - run: swift --version
+      - name: Build
+        run: |
+          make dmg zip ARCHS="--arch arm64 --arch x86_64"
+          lipo -archs build/Desktune.app/Contents/MacOS/Rota
+          codesign --verify --deep --strict --verbose=2 build/Desktune.app
+          plutil -lint build/Desktune.app/Contents/Info.plist
+          shasum -a 256 build/Desktune.dmg build/Desktune.zip; ls -la build
+      - name: The installer script puts a working copy in Applications
+        run: |
+          DESKTUNE_ZIP="file://$PWD/build/Desktune.zip" bash scripts/install.sh
+          sleep 5; pgrep -lx Rota; ls -d /Applications/Desktune.app
+          pkill -x Rota
+      - name: A copy opened from the disk image offers to move
+        run: |
+          rm -rf /Applications/Desktune.app; hdiutil attach build/Desktune.dmg -nobrowse
+          open /Volumes/Desktune/Desktune.app; sleep 5; screencapture -x /tmp/move.png || true
+          osascript -e 'tell application "System Events" to key code 36' || true
+          sleep 6; pgrep -lf Desktune.app; ls -d /Applications/Desktune.app || echo "NOT MOVED"
+          pkill -x Rota || true; hdiutil detach /Volumes/Desktune -force || true
+      - name: Record
+        if: inputs.capture
+        continue-on-error: true
+        timeout-minutes: 12
+        run: bash .github/scripts/capture.sh
+      - name: Print the recording
+        if: inputs.capture
+        run: |
+          mkdir -p capture; cp /tmp/move.png capture/ 2>/dev/null || true
+          cd capture; which ffmpeg || brew install -q ffmpeg >/dev/null 2>&1 || true
+          [ -f recording.mov ] && ffmpeg -v error -y -i recording.mov -an -r 30 -c:v libx264 -crf 20 -pix_fmt yuv420p recording.mp4 && rm recording.mov
+          for f in *; do echo "-----BEGIN $f-----"; base64 -i "$f" -b 20000; echo "-----END $f-----"; done
+      - name: Publish
+        if: inputs.publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V="$(sed -n 's/^VERSION *= *//p' Makefile)"
+          gh release create "v$V" build/Desktune.dmg build/Desktune.zip --target "$GITHUB_SHA" \
+            --title "Desktune $V" --notes-file .github/release-notes.md

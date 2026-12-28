@@ -93,7 +93,7 @@ struct WelcomeView: View {
                         .animation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true),
                                    value: breathing)
 
-                    Text("Rota is running")
+                    Text("Desktune is running")
                         .font(.system(size: 24, weight: .semibold))
 
                     Text("Your music now lives on the desktop.")
@@ -109,7 +109,7 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 18) {
                 row("music.note",
                     "Play something in Music",
-                    "Rota mirrors whatever the Music app is playing — cover, title, lyrics.")
+                    "Desktune mirrors whatever the Music app is playing — cover, title, lyrics.")
                 row("square.on.square",
                     "The widget sits on your desktop",
                     "Like the built-in widgets, it stays behind your windows. Use the button below to bring it forward.")

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0 — 2026-12-28
+
+- 🏷 **Rota is now Desktune.** Same app, a name that says what it is. The
+  bundle identifier is unchanged, so settings and permissions carry over;
+  `desktune://` joins `rota://`, which keeps working.
+- 💿 **Disk image** — `make dmg`: open it, drag Desktune into Applications.
+- 📦 **Moves itself** — opened from the disk image or from Downloads, the app
+  offers to move into Applications, so *Start at Login* points at a copy that
+  stays.
+- ⚡ **Faster one-line install** — `scripts/install.sh` downloads the finished
+  app; Apple's Command Line Tools are no longer needed.
+- 🖥 **Universal build** for Apple silicon and Intel.
+- 🔏 `make notarize` for a Developer ID build that opens with a double click.
+- 🌐 New website, with invented songs, covers and lyrics (`demo/`).
+
 ## 2.3.0 (App Store build) — 2026-08-04
 
 - 🎨 **New app icon** — a pixel-art eighth note, black on white with a single

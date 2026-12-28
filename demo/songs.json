@@ -1,0 +1,382 @@
+[
+ {
+  "id": "night-swim",
+  "title": "Night Swim, No Moon",
+  "artist": "Velvet Tramway",
+  "album": "Level Nine Pool",
+  "bpm": 92,
+  "bars": 36,
+  "chords": [
+   [
+    45,
+    60,
+    64,
+    67,
+    71
+   ],
+   [
+    41,
+    57,
+    60,
+    64,
+    67
+   ],
+   [
+    48,
+    55,
+    60,
+    64,
+    71
+   ],
+   [
+    43,
+    55,
+    59,
+    62,
+    69
+   ]
+  ],
+  "style": "drift",
+  "field": "#0B4B5A",
+  "ink": "#FFEBD3",
+  "accent": "#FF8A4C",
+  "deep": "#062E3A",
+  "lyrics": [
+   "The pool lights hum on the seventh floor",
+   "I left my shoes by the service door",
+   "No moon tonight, so the water's ours",
+   "We count the tiles like they're minor stars",
+   "Hold your breath and the city slows",
+   "Down here nobody knows",
+   "Night swim, no moon",
+   "Orange towel, empty room",
+   "Night swim, stay soon",
+   "I'll be the echo, you be the tune",
+   "Elevator, thirty-two",
+   "Dripping all the way to you",
+   "Night swim, no moon",
+   "Every ripple says it too"
+  ],
+  "duration": 93.91,
+  "times": [
+   10.43,
+   15.65,
+   20.87,
+   26.09,
+   32.61,
+   37.83,
+   43.04,
+   48.26,
+   53.48,
+   58.7,
+   65.22,
+   70.43,
+   75.65,
+   80.87
+  ]
+ },
+ {
+  "id": "paper-suns",
+  "title": "Paper Suns",
+  "artist": "Ottilie Marsh",
+  "album": "Paper Suns",
+  "bpm": 108,
+  "bars": 42,
+  "chords": [
+   [
+    41,
+    57,
+    60,
+    65,
+    69
+   ],
+   [
+    48,
+    55,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    55,
+    59,
+    62,
+    67
+   ],
+   [
+    45,
+    57,
+    60,
+    64,
+    69
+   ]
+  ],
+  "style": "bounce",
+  "field": "#FF8F73",
+  "ink": "#3B0A30",
+  "accent": "#B3124F",
+  "deep": "#F4694F",
+  "lyrics": [
+   "I cut a circle out of Tuesday",
+   "Taped it up above the sink",
+   "It never warmed the kitchen really",
+   "But it was brighter than you'd think",
+   "So I made another, made eleven",
+   "Hung them crooked down the hall",
+   "Paper suns, paper suns",
+   "Burning nothing, lighting all",
+   "Paper suns, one by one",
+   "Look at the size of this little dawn",
+   "If it rains we'll draw a dozen",
+   "If it's dark we'll draw some more",
+   "Paper suns, paper suns",
+   "Sliding underneath your door"
+  ],
+  "duration": 93.33,
+  "times": [
+   10.0,
+   15.56,
+   21.11,
+   26.67,
+   32.22,
+   37.78,
+   42.22,
+   47.78,
+   53.33,
+   58.89,
+   64.44,
+   70.0,
+   75.56,
+   80.0
+  ]
+ },
+ {
+  "id": "blue-line",
+  "title": "Last Train, Blue Line",
+  "artist": "The Slow Ferries",
+  "album": "Terminus Hours",
+  "bpm": 118,
+  "bars": 46,
+  "chords": [
+   [
+    40,
+    55,
+    59,
+    64,
+    66
+   ],
+   [
+    36,
+    55,
+    60,
+    64,
+    67
+   ],
+   [
+    43,
+    55,
+    59,
+    62,
+    66
+   ],
+   [
+    38,
+    54,
+    57,
+    62,
+    64
+   ]
+  ],
+  "style": "motor",
+  "field": "#1D2BD1",
+  "ink": "#F0F2FF",
+  "accent": "#FFD94D",
+  "deep": "#0D1587",
+  "lyrics": [
+   "Twelve-oh-four and the platform's clear",
+   "A yellow line and a yawning ear",
+   "The map says home is nine stops down",
+   "I'll take the long way under town",
+   "Last train, blue line",
+   "Your reflection next to mine",
+   "Last train, no signs",
+   "We could ride it out of time",
+   "Tunnel, tunnel, flash of white",
+   "Somebody's kitchen, somebody's light",
+   "The driver hums on the intercom",
+   "A song I nearly know, then gone",
+   "Last train, blue line",
+   "Wake me at the end of the line"
+  ],
+  "duration": 93.56,
+  "times": [
+   10.17,
+   15.25,
+   21.36,
+   26.44,
+   31.53,
+   37.63,
+   42.71,
+   47.8,
+   53.9,
+   58.98,
+   64.07,
+   70.17,
+   75.25,
+   80.34
+  ]
+ },
+ {
+  "id": "tangerine-radio",
+  "title": "Tangerine Radio",
+  "artist": "Kid Meridian",
+  "album": "Citrus FM",
+  "bpm": 100,
+  "bars": 40,
+  "chords": [
+   [
+    38,
+    57,
+    60,
+    65,
+    69
+   ],
+   [
+    43,
+    55,
+    59,
+    65,
+    69
+   ],
+   [
+    48,
+    55,
+    59,
+    64,
+    67
+   ],
+   [
+    45,
+    55,
+    60,
+    64,
+    67
+   ]
+  ],
+  "style": "funk",
+  "field": "#FFB21A",
+  "ink": "#331302",
+  "accent": "#C22D0C",
+  "deep": "#F28A00",
+  "lyrics": [
+   "Good morning from the fruit bowl",
+   "It's sunny on the shelf",
+   "Request lines are open",
+   "I request you and yourself",
+   "Peel back the static",
+   "Squeeze another hour",
+   "Tangerine radio",
+   "Twenty kilowatts of flower",
+   "Turn it up, let it go",
+   "Tangerine radio",
+   "Traffic on the staircase",
+   "Weather in your hair",
+   "Tangerine radio",
+   "We're live from everywhere"
+  ],
+  "duration": 96.0,
+  "times": [
+   10.8,
+   15.6,
+   21.6,
+   27.6,
+   32.4,
+   38.4,
+   44.4,
+   49.2,
+   55.2,
+   60.0,
+   66.0,
+   72.0,
+   76.8,
+   82.8
+  ]
+ },
+ {
+  "id": "glass-houseplants",
+  "title": "Glass Houseplants",
+  "artist": "Oso Parallel",
+  "album": "Low Maintenance",
+  "bpm": 84,
+  "bars": 34,
+  "chords": [
+   [
+    43,
+    58,
+    62,
+    65,
+    70
+   ],
+   [
+    39,
+    55,
+    58,
+    62,
+    67
+   ],
+   [
+    46,
+    58,
+    62,
+    65,
+    69
+   ],
+   [
+    41,
+    57,
+    60,
+    65,
+    67
+   ]
+  ],
+  "style": "drift",
+  "field": "#BFEBC4",
+  "ink": "#0C3A2B",
+  "accent": "#A81E62",
+  "deep": "#7FD39B",
+  "lyrics": [
+   "You said get something you can't kill",
+   "So I put glass along the sill",
+   "Little leaves that hold the sun",
+   "Never water, never run",
+   "But every evening, five to eight",
+   "They throw a garden on the plate",
+   "Glass houseplants",
+   "Growing where the light lands",
+   "Glass houseplants",
+   "Careful with your warm hands",
+   "I dust them like I used to pray",
+   "I say good morning anyway",
+   "Glass houseplants",
+   "Something here still understands"
+  ],
+  "duration": 97.14,
+  "times": [
+   10.0,
+   15.71,
+   21.43,
+   27.14,
+   32.86,
+   38.57,
+   44.29,
+   50.0,
+   55.71,
+   61.43,
+   67.14,
+   72.86,
+   78.57,
+   84.29
+  ]
+ }
+]

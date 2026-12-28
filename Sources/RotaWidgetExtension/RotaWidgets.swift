@@ -57,7 +57,7 @@ struct NowPlayingProvider: TimelineProvider {
 
 struct RotaPlayPauseIntent: AppIntent {
     static var title: LocalizedStringResource = "Play / Pause"
-    static var description = IntentDescription("Toggles Apple Music playback via Rota.")
+    static var description = IntentDescription("Toggles Apple Music playback via Desktune.")
     func perform() async throws -> some IntentResult {
         SharedStore.sendCommand("playpause")
         return .result()
@@ -66,7 +66,7 @@ struct RotaPlayPauseIntent: AppIntent {
 
 struct RotaNextIntent: AppIntent {
     static var title: LocalizedStringResource = "Next Track"
-    static var description = IntentDescription("Skips to the next track via Rota.")
+    static var description = IntentDescription("Skips to the next track via Desktune.")
     func perform() async throws -> some IntentResult {
         SharedStore.sendCommand("next")
         return .result()
@@ -75,7 +75,7 @@ struct RotaNextIntent: AppIntent {
 
 struct RotaPreviousIntent: AppIntent {
     static var title: LocalizedStringResource = "Previous Track"
-    static var description = IntentDescription("Goes back a track via Rota.")
+    static var description = IntentDescription("Goes back a track via Desktune.")
     func perform() async throws -> some IntentResult {
         SharedStore.sendCommand("previous")
         return .result()
@@ -84,7 +84,7 @@ struct RotaPreviousIntent: AppIntent {
 
 struct RotaFavoriteIntent: AppIntent {
     static var title: LocalizedStringResource = "Favourite"
-    static var description = IntentDescription("Favourites the current song via Rota.")
+    static var description = IntentDescription("Favourites the current song via Desktune.")
     func perform() async throws -> some IntentResult {
         SharedStore.sendCommand("favorite")
         return .result()
@@ -313,7 +313,7 @@ struct NowPlayingView: View {
             Image(systemName: "music.note")
                 .font(.system(size: 20, weight: .light))
                 .foregroundStyle(.white.opacity(0.6))
-            Text("Rota")
+            Text("Desktune")
                 .font(.system(size: 13, weight: .bold))
                 .foregroundStyle(.white.opacity(0.9))
             Text("Play something in Music")

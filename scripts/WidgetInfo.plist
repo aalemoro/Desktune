@@ -11,9 +11,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Rota Widget</string>
+	<string>Desktune Widget</string>
 	<key>CFBundleDisplayName</key>
-	<string>Rota</string>
+	<string>Desktune</string>
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
@@ -28,6 +28,6 @@
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Alessandro Gaudio — MIT License</string>
+	<string>© 2026 Desktune. MIT License.</string>
 </dict>
 </plist>

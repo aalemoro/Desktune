@@ -1,0 +1,64 @@
+#!/bin/bash
+# Runs the real app on the CI Mac with the made-up songs in demo/ and records it.
+# Everything ends up in capture/ (PNG stills and a screen recording).
+set -x
+OUT="$PWD/capture"; mkdir -p "$OUT"
+APP="$PWD/build/Desktune.app"
+ID=io.github.aalemoro.rota
+swiftc -O .github/scripts/pointer.swift -o /tmp/pointer
+
+# The CI Mac has nobody to press Allow: grant this app the one permission it asks for.
+DB="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
+NOW=$(date +%s)
+sqlite3 "$DB" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier_type,indirect_object_identifier,flags,last_modified) VALUES ('kTCCServiceAppleEvents','$ID',0,2,3,1,0,'com.apple.Music',0,$NOW);"
+for c in /bin/bash /usr/bin/osascript; do sqlite3 "$DB" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier_type,indirect_object_identifier,flags,last_modified) VALUES ('kTCCServiceAppleEvents','$c',1,2,3,1,0,'com.apple.Music',0,$NOW);"; done
+killall tccd; sleep 1
+system_profiler SPAudioDataType SPDisplaysDataType | head -40
+
+defaults write com.apple.Music userWantsPlaybackNotifications -bool false
+open -a Music; sleep 12
+screencapture -x "$OUT/00-music.png"
+osascript -e 'tell application "System Events" to tell process "Music" to get name of every button of every window' || true
+osascript -e 'tell application "System Events" to key code 36' || true
+sleep 3
+for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
+  timeout 40 osascript -e "tell application \"Music\" to add POSIX file \"$PWD/demo/$s.m4a\"" ; sleep 1
+done
+mkdir -p "$HOME/Library/Caches/Rota/Lyrics"
+for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
+  T=$(python3 -c "import json;print(json.load(open('demo/$s.lyrics.json'))['trackName'])")
+  P=$(timeout 30 osascript -e "tell application \"Music\" to get persistent ID of (first track of library playlist 1 whose name is \"$T\")")
+  echo "$s $P"; [ -n "$P" ] && cp "demo/$s.lyrics.json" "$HOME/Library/Caches/Rota/Lyrics/$P.json"
+done
+play() { timeout 30 osascript -e "tell application \"Music\" to play (first track of library playlist 1 whose name is \"$1\")" -e 'delay 1' -e "tell application \"Music\" to set player position to $2"; }
+timeout 20 osascript -e 'tell application "Music" to set sound volume to 60'
+play "Night Swim, No Moon" 30; sleep 3
+timeout 20 osascript -e 'tell application "Music" to return {player state as text, player position, name of current track}'
+
+defaults write $ID didShowWelcome -bool true; defaults write $ID showWelcomeAtLaunch -bool false; defaults write $ID didSetupLoginItem -bool true
+open "$APP"; sleep 6
+osascript -e 'tell application "System Events" to set visible of process "Music" to false' || true
+osascript -e 'tell application "System Events" to set visible of process "Terminal" to false' || true
+R() { open "desktune://$1"; }
+R "move?corner=center"; R dump; sleep 2; cat /tmp/rota_state.json
+read X Y W H <<<"$(python3 -c "import json;print(*[int(v) for v in json.load(open('/tmp/rota_state.json'))['captureRect']])")"
+CX=$((X+W/2)); CY=$((Y+H/2))
+snap() { rm -f /tmp/rota_snapshot.png; R snapshot; sleep 1.5; cp /tmp/rota_snapshot.png "$OUT/$1.png"; screencapture -x -R"$X,$Y,$W,$H" "$OUT/$1-screen.png"; }
+/tmp/pointer move 40 700; sleep 1; snap 10-idle
+/tmp/pointer move $CX $CY; sleep 1; snap 11-hover
+R lyrics; sleep 2; /tmp/pointer move 40 700; sleep 1; snap 12-lyrics
+R player; sleep 1
+screencapture -x "$OUT/13-desktop.png"
+/tmp/pointer rclick $CX $((Y+80)); sleep 1.5; screencapture -x "$OUT/14-menu.png"; osascript -e 'tell application "System Events" to key code 53'; sleep 1
+
+# Screen recording
+/tmp/pointer move 60 700
+screencapture -x -v -V 34 "$OUT/recording.mov" &
+REC=$!; sleep 3
+/tmp/pointer move $CX $((CY-20)); sleep 2.5
+R next; sleep 3.5; R next; sleep 3.5; R next; sleep 3
+R lyrics; /tmp/pointer move $((X+W+60)) $((CY+60)); sleep 6
+R player; sleep 1
+R "size?value=medium"; sleep 2; R "size?value=small"; sleep 2; R "size?value=large"; sleep 2
+wait $REC
+ls -la "$OUT"

@@ -1,45 +1,45 @@
 #!/bin/bash
 #
-# Rota — one-command installer
-#   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/aalemoro/Rota/main/scripts/install.sh)"
+# Desktune: one-line installer.
+# Downloads the current release, puts it in Applications and opens it.
 #
 set -euo pipefail
 
-REPO_URL="https://github.com/aalemoro/Rota.git"
-BOLD=$(tput bold 2>/dev/null || true)
-NORM=$(tput sgr0 2>/dev/null || true)
+ZIP_URL="${DESKTUNE_ZIP:-https://github.com/aalemoro/Rota/releases/latest/download/Desktune.zip}"
+BUNDLE_ID="io.github.aalemoro.rota"
 
-echo "${BOLD}🎡  Rota installer${NORM}"
+say()  { printf '%s\n' "$*"; }
+fail() { printf 'Desktune was not installed: %s\n' "$*" >&2; exit 1; }
 
-# 1. Apple Command Line Tools (compiler + git)
-if ! xcode-select -p >/dev/null 2>&1; then
-  echo "🔧  Apple's Command Line Tools are required (free, ~2 min)."
-  echo "    A system dialog will appear — click Install, then re-run this command."
-  xcode-select --install >/dev/null 2>&1 || true
-  exit 1
-fi
+main() {
+  [ "$(uname -s)" = "Darwin" ] || fail "it only runs on a Mac."
+  local major; major="$(sw_vers -productVersion | cut -d. -f1)"
+  [ "$major" -ge 14 ] || fail "it needs macOS 14 Sonoma or later (this Mac has $(sw_vers -productVersion))."
 
-# 2. Fetch the latest source
-TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
-echo "⬇️   Downloading Rota…"
-git clone --quiet --depth 1 "$REPO_URL" "$TMP/Rota"
+  local tmp; tmp="$(mktemp -d)"
+  trap "rm -rf '$tmp'" EXIT
 
-# 3. Build the app bundle
-echo "🔨  Building (first build takes about a minute)…"
-make -C "$TMP/Rota" app >/dev/null
+  say "Downloading Desktune…"
+  curl -fsSL "$ZIP_URL" -o "$tmp/Desktune.zip" || fail "the download did not finish. Check your connection and try again."
+  ditto -x -k "$tmp/Desktune.zip" "$tmp/app"
+  codesign --verify --deep --strict "$tmp/app/Desktune.app" || fail "the download is damaged. Try again."
 
-# 4. Install
-echo "📦  Installing…"
-if rm -rf /Applications/Rota.app 2>/dev/null && cp -R "$TMP/Rota/build/Rota.app" /Applications/ 2>/dev/null; then
-  DEST="/Applications/Rota.app"
-else
-  mkdir -p ~/Applications
-  rm -rf ~/Applications/Rota.app
-  cp -R "$TMP/Rota/build/Rota.app" ~/Applications/
-  DEST="$HOME/Applications/Rota.app"
-fi
-xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
+  local folder="/Applications"
+  if [ ! -w "$folder" ]; then folder="$HOME/Applications"; mkdir -p "$folder"; fi
 
-open "$DEST"
-echo "${BOLD}✅  Rota is running.${NORM} Tip: the first time, macOS will ask permission to control Music — click Allow."
+  # Quit a running copy, then move earlier versions (it used to be called Rota) to the Trash.
+  pkill -x Rota 2>/dev/null && sleep 1 || true
+  local old
+  for old in "$folder/Desktune.app" "$folder/Rota.app"; do
+    if [ -d "$old" ] && [ "$(defaults read "$old/Contents/Info" CFBundleIdentifier 2>/dev/null)" = "$BUNDLE_ID" ]; then
+      mv "$old" "$HOME/.Trash/$(basename "$old" .app) $(date +%H.%M.%S).app"
+    fi
+  done
+
+  ditto "$tmp/app/Desktune.app" "$folder/Desktune.app"
+  open "$folder/Desktune.app"
+  say "Desktune is in $folder and running."
+  say "Play a song in Music, then press Allow when macOS asks if Desktune may control it."
+}
+
+main "$@"

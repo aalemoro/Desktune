@@ -81,7 +81,7 @@ struct RootView: View {
             IdleView(
                 symbol: "lock.shield",
                 title: "Permission needed",
-                caption: "Allow Rota to control Music in\nSystem Settings → Privacy & Security → Automation.",
+                caption: "Allow Desktune to control Music in\nSystem Settings → Privacy & Security → Automation.",
                 buttonLabel: "Open Settings",
                 compact: mode != .large,
                 action: { store.openAutomationSettings() }
@@ -134,9 +134,9 @@ struct RootView: View {
         ))
         Divider()
         Button("Open Apple Music") { store.openMusicApp() }
-        Button("Hide Rota") { store.onHide?() }
+        Button("Hide Desktune") { store.onHide?() }
         Divider()
-        Button("Quit Rota") { NSApp.terminate(nil) }
+        Button("Quit Desktune") { NSApp.terminate(nil) }
     }
 }
 

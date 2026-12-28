@@ -1,0 +1,44 @@
+<!doctype html><style>*{margin:0}body{background:#333}svg{display:block;width:1000px;height:1000px}</style>
+<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.5 -.62"/></filter>
+<filter id="grainw" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.5 -.68"/></filter>
+<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency=".0035 .011" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="b30" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="30"/></filter><filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+</defs></svg><div id="r"></div><script>
+const G=(o=.5,w=.25)=>`<rect width="1000" height="1000" filter="url(#grain)" opacity="${o}" style="mix-blend-mode:multiply"/><rect width="1000" height="1000" filter="url(#grainw)" opacity="${w}" style="mix-blend-mode:soft-light"/>`;
+const A={};
+{ // pool at night
+ let l='';for(let i=0;i<9;i++){const x=-60+i*140;l+=`<rect x="${x}" y="-150" width="${i%2?16:30}" height="1300" fill="${i%2?'#7fe3dc':'#0a3a48'}" opacity="${i%2?.5:.85}"/>`}
+ let c='';for(let i=0;i<16;i++)c+=`<path d="M-50 ${i*70-20} q130 -55 260 0 t260 0 t260 0 t260 0 t260 0" stroke="#c9fff2" stroke-width="${i%3?4:9}" fill="none" opacity="${.18+.1*(i%3)}"/>`;
+ A['night-swim']=`<defs><radialGradient id="p1" cx=".66" cy=".2" r="1"><stop offset="0" stop-color="#3fd0c4"/><stop offset=".42" stop-color="#0f7f8d"/><stop offset="1" stop-color="#052633"/></radialGradient></defs>
+ <rect width="1000" height="1000" fill="url(#p1)"/><g filter="url(#wob)">${l}${c}</g>
+ <ellipse cx="420" cy="640" rx="210" ry="70" fill="#03202b" opacity=".55" filter="url(#b30)" transform="rotate(-24 420 640)"/>
+ <g transform="rotate(-24 430 540)"><circle cx="668" cy="532" r="56" fill="#ff8a4c"/><path d="M628 520 a56 56 0 0 1 90 -24 l-10 46z" fill="#ffe1bd"/><path d="M250 496 Q430 440 600 492 Q630 532 600 574 Q430 626 250 570 Q205 533 250 496Z" fill="#ffb27c"/><path d="M250 496 Q300 480 352 473 L352 592 Q300 584 250 570 Q205 533 250 496Z" fill="#e2432f"/><path d="M590 488 Q680 400 800 418" stroke="#ffb27c" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M560 580 Q500 690 390 700" stroke="#f29a63" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M245 512 L70 470 M245 556 L80 600" stroke="#ffb27c" stroke-width="40" stroke-linecap="round"/></g>
+ <g stroke="#eafff8" stroke-width="7" fill="none" opacity=".75" stroke-linecap="round"><path d="M740 210 q70 30 90 100"/><path d="M790 170 q90 45 110 140"/><path d="M60 800 q60 50 140 52"/><path d="M50 860 q80 60 190 54"/></g>${G(.55,.35)}`;
+}
+{ // paper suns
+ const cs=['#ffd25e','#ffae4a','#ff7d4d','#ee4b5c','#b3124f','#6f0f4a'];let s='';
+ [[500,1010,760],[500,1010,640],[500,1010,525],[500,1010,410],[500,1010,300],[500,1010,190]].forEach(([x,y,r],i)=>{let d='';const n=26;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+.5)/n*Math.PI*2,q=(k+1)/n*Math.PI*2;d+=(k?'':`M${x+r*Math.cos(a)} ${y+r*Math.sin(a)}`)+`Q${x+(r+38)*Math.cos(b)} ${y+(r+38)*Math.sin(b)} ${x+r*Math.cos(q)} ${y+r*Math.sin(q)}`}
+ s+=`<path d="${d}Z" fill="#3b0a30" opacity=".35" transform="translate(0 16)" filter="url(#b8)"/><path d="${d}Z" fill="${cs[i]}"/>`});
+ A['paper-suns']=`<rect width="1000" height="1000" fill="#ffc9b0"/>${s}<g transform="translate(770 190) rotate(9)"><circle r="84" cy="10" fill="#3b0a30" opacity=".28" filter="url(#b8)"/><circle r="84" fill="#fff3dc"/><rect x="-46" y="-112" width="92" height="38" fill="#ffd25e" opacity=".85"/></g>${G(.4,.4)}`;
+}
+{ // tunnel
+ let s='';const cs=['#0d1587','#1d2bd1','#3f56ff','#0a0f5c'];for(let i=0;i<22;i++){const k=Math.pow(.84,i),w=1500*k,h=1300*k,x=500+i*7.5-w/2,y=520-i*4-h/2;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h*.46}" fill="${cs[i%4]}"/>`;if(i%4==1)s+=`<rect x="${x+w*.03}" y="${y+h*.03}" width="${w*.94}" height="${h*.94}" rx="${h*.44}" fill="none" stroke="#ffd94d" stroke-width="${26*k}" stroke-dasharray="${w*.24} ${w*.1}"/>`}
+ A['blue-line']=`<rect width="1000" height="1000" fill="#0a0f5c"/>${s}<circle cx="662" cy="432" r="60" fill="#fff" filter="url(#b30)"/><circle cx="662" cy="432" r="26" fill="#fffbe0"/><path d="M400 1000 L648 456 M930 1000 L676 456" stroke="#f0f2ff" stroke-width="9"/><path d="M455 1000 L652 460 M870 1000 L673 460" stroke="#f0f2ff" stroke-width="3" opacity=".5"/>${G(.5,.35)}`;
+}
+{ // tangerines / speakers
+ let s='';const pal=[['#ff7a00','#ffb347','#fff0cf'],['#e6391f','#ff8a3c','#ffe3b0'],['#ffb21a','#ff9200','#fff6dc']];
+ for(let y=0;y<3;y++)for(let x=0;x<3;x++){const p=pal[(x*2+y)%3],cx=170+x*330,cy=170+y*330,bg=(x+y)%2?'#331302':'#ffcf5c';s+=`<rect x="${cx-(x?165:180)}" y="${cy-(y?165:180)}" width="345" height="345" fill="${bg}"/>`;
+ if(x==1&&y==1){s+=`<circle cx="${cx}" cy="${cy}" r="142" fill="#e6391f"/><circle cx="${cx}" cy="${cy}" r="112" fill="#331302"/><circle cx="${cx}" cy="${cy}" r="84" fill="#5c2408"/><circle cx="${cx}" cy="${cy}" r="40" fill="#ffb21a"/><circle cx="${cx-12}" cy="${cy-14}" r="10" fill="#fff0cf"/>`;continue}
+ let g='';for(let k=0;k<9;k++)g+=`<path d="M0 -14 Q-40 -62 -26 -104 Q0 -120 26 -104 Q40 -62 0 -14Z" transform="rotate(${k*40})" fill="${p[1]}"/>`;
+ s+=`<g transform="translate(${cx} ${cy}) rotate(${(x*31+y*17)%40})"><circle r="142" fill="${p[0]}"/><circle r="124" fill="${p[2]}"/>${g}<circle r="9" fill="${p[2]}"/></g>`}
+ A['tangerine-radio']=`<rect width="1000" height="1000" fill="#ffcf5c"/>${s}${G(.45,.3)}`;
+}
+{ // glass plants
+ const leaf=(x,y,r,l,c,o)=>`<g transform="translate(${x} ${y}) rotate(${r})" style="mix-blend-mode:multiply"><path d="M0 0 C${l*.42} ${-l*.22} ${l*.36} ${-l*.8} 0 ${-l} C${-l*.36} ${-l*.8} ${-l*.42} ${-l*.22} 0 0Z" fill="${c}" opacity="${o}"/><path d="M0 0 V${-l*.93}" stroke="#0c3a2b" stroke-width="4" opacity=".5"/><path d="M${-l*.1} ${-l*.2} C${-l*.26} ${-l*.4} ${-l*.24} ${-l*.66} ${-l*.08} ${-l*.84}" stroke="#fff" stroke-width="10" fill="none" opacity=".75" stroke-linecap="round"/></g>`;
+ A['glass-houseplants']=`<defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8fbd9"/><stop offset=".55" stop-color="#bfebc4"/><stop offset="1" stop-color="#ffc4dc"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#g5)"/><circle cx="700" cy="300" r="210" fill="#ff6fae" opacity=".85"/>
+ ${leaf(500,770,-62,520,'#3fbf86',.75)}${leaf(500,770,58,560,'#2fa7a0',.7)}${leaf(500,770,-32,620,'#7fd35e',.72)}${leaf(500,770,30,650,'#38b27a',.7)}${leaf(500,770,-3,700,'#1f9e8a',.62)}${leaf(500,770,-88,360,'#ff8fc0',.7)}${leaf(500,770,86,380,'#a6e05a',.75)}
+ <path d="M345 740 H655 L615 935 Q612 950 596 950 H404 Q388 950 385 935Z" fill="#fff" opacity=".55"/><path d="M345 740 H655 L615 935 Q612 950 596 950 H404 Q388 950 385 935Z" fill="none" stroke="#0c3a2b" stroke-width="7"/><path d="M368 830 H632" stroke="#0c3a2b" stroke-width="4" opacity=".5"/><path d="M385 775 L402 915" stroke="#fff" stroke-width="14" stroke-linecap="round"/>${G(.35,.35)}`;
+}
+r.innerHTML=Object.entries(A).map(([k,v])=>`<svg id="${k}" viewBox="0 0 1000 1000" style="isolation:isolate">${v}</svg>`).join('');
+</script>
