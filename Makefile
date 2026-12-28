@@ -1,9 +1,9 @@
 APP_NAME    = Desktune
 EXECUTABLE  = Rota
 WIDGET_NAME = RotaWidgetExtension
-VERSION     = 2.4.0
+VERSION     = 2.4.1
 # CFBundleVersion: incrementare a ogni upload su App Store Connect
-BUILD       = 2.4.0
+BUILD       = 2.4.1
 ARCHS       =
 BUILD_DIR   = $(if $(ARCHS),.build/apple/Products/Release,.build/release)
 # Ad-hoc by default; pass SIGN_ID="Developer ID Application: …" for a notarizable build
@@ -62,12 +62,12 @@ zip: app
 	cd build && rm -f "$(APP_NAME).zip" && ditto -c -k --keepParent "$(APP_NAME).app" "$(APP_NAME).zip"
 	@echo "✅  build/$(APP_NAME).zip"
 
-## Disk image: the app next to a shortcut to Applications.
+## Disk image: drag the note into Applications (window design in design/dmg).
 dmg: app
-	@rm -rf build/dmg "build/$(APP_NAME).dmg" && mkdir -p build/dmg
-	@cp -R "$(APP_DIR)" build/dmg/ && ln -s /Applications build/dmg/Applications
-	hdiutil create -volname "$(APP_NAME)" -srcfolder build/dmg -ov -format UDZO "build/$(APP_NAME).dmg"
-	@rm -rf build/dmg
+	@test -x build/venv/bin/dmgbuild || (python3 -m venv build/venv && build/venv/bin/pip install -q dmgbuild)
+	@rm -f "build/$(APP_NAME).dmg"
+	build/venv/bin/dmgbuild -s design/dmg/settings.py -D app="$(APP_DIR)" -D design=design/dmg \
+		-D icon=build/AppIcon.icns "$(APP_NAME)" "build/$(APP_NAME).dmg"
 	@echo "✅  build/$(APP_NAME).dmg"
 
 ## Notarize the disk image, so it opens with a plain double click:

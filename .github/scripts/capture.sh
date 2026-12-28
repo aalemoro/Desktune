@@ -75,7 +75,7 @@ snap() { rm -f /tmp/rota_snapshot.png; R snapshot; sleep 1.5; cp /tmp/rota_snaps
 R lyrics; sleep 2; /tmp/pointer move 60 $((SH-90)); sleep 1; snap 12-lyrics
 pgrep -lx Rota || echo "CRASH app gone after lyrics"
 sed 's/^/CRASH err /' /tmp/app.err | tail -20
-log show --last 40s --style compact --predicate '(process == "Rota" AND messageType >= 16) OR (process == "launchd" AND eventMessage CONTAINS "aalemoro.rota") OR (eventMessage CONTAINS "aalemoro.rota" AND eventMessage CONTAINS "exit") OR (process == "ReportCrash")' | sed 's/^/CRASH log /' | tail -60
+log show --last 40s --style compact --predicate '(process == "Rota" AND messageType >= 16 AND NOT eventMessage CONTAINS "CGS") OR (process == "launchd" AND eventMessage CONTAINS "aalemoro.rota") OR (eventMessage CONTAINS "aalemoro.rota" AND eventMessage CONTAINS "exit") OR (process == "ReportCrash")' | sed 's/^/CRASH log /' | tail -60
 R player; sleep 1
 screencapture -x "$OUT/13-desktop.png"
 /tmp/pointer rclick $CX $((Y+80)); sleep 1.5; screencapture -x "$OUT/14-menu.png"; osascript -e 'tell application "System Events" to key code 53'; sleep 1

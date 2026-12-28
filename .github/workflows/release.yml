@@ -33,7 +33,8 @@ jobs:
           pkill -x Rota
       - name: A copy opened from the disk image offers to move
         run: |
-          rm -rf /Applications/Desktune.app; hdiutil attach build/Desktune.dmg -nobrowse
+          rm -rf /Applications/Desktune.app; hdiutil attach build/Desktune.dmg
+          open /Volumes/Desktune; sleep 5; screencapture -x /tmp/dmg.png || true
           open /Volumes/Desktune/Desktune.app; sleep 5; screencapture -x /tmp/move.png || true
           swiftc -O .github/scripts/pointer.swift -o /tmp/pointer; /tmp/pointer mode >/dev/null; sleep 1
           # the button is in the middle of the screen, higher or lower with its height
@@ -56,6 +57,6 @@ jobs:
       - name: Print the recording
         if: inputs.capture
         run: |
-          mkdir -p capture; cp /tmp/move.png capture/ 2>/dev/null || true
+          mkdir -p capture; cp /tmp/move.png /tmp/dmg.png capture/ 2>/dev/null || true
           cd capture
           for f in *; do case "$f" in *.wav) continue;; esac; echo "-----BEGIN $f-----"; base64 -i "$f" -b 20000; echo "-----END $f-----"; done
