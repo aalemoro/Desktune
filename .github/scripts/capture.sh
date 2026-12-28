@@ -83,7 +83,7 @@ screencapture -x "$OUT/13-desktop.png"
 # Screen recording
 play "Night Swim, No Moon" 24
 /tmp/pointer move 60 $((SH-90))
-screencapture -x -C -v -V 36 "$OUT/recording.mov" &
+screencapture -x -v -V 36 "$OUT/recording.mov" &
 REC=$!; sleep 3
 /tmp/pointer move $CX $((CY-20)); sleep 2.5
 R next; sleep 3.5; R next; sleep 3.5; R next; sleep 3
