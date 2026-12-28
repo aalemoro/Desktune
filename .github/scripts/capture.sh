@@ -49,7 +49,14 @@ for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
   P=$(timeout 30 osascript -e "tell application \"Music\" to get persistent ID of (first track of library playlist 1 whose name is \"$T\")")
   echo "$s $P"; [ -n "$P" ] && cp "demo/$s.lyrics.json" "$HOME/Library/Caches/Rota/Lyrics/$P.json"
 done
-play() { timeout 30 osascript -e "tell application \"Music\" to play (first track of library playlist 1 whose name is \"$1\")" -e 'delay 1' -e "tell application \"Music\" to set player position to $2"; }
+timeout 60 osascript -e 'tell application "Music"
+set p to make new user playlist with properties {name:"Demo"}
+repeat with n in {"Night Swim, No Moon", "Paper Suns", "Last Train, Blue Line", "Tangerine Radio", "Glass Houseplants"}
+duplicate (first track of library playlist 1 whose name is (n as text)) to p
+end repeat
+set shuffle enabled to false
+end tell'
+play() { timeout 30 osascript -e "tell application \"Music\" to play (first track of user playlist \"Demo\" whose name is \"$1\")" -e 'delay 1' -e "tell application \"Music\" to set player position to $2"; }
 timeout 20 osascript -e 'tell application "Music" to set sound volume to 60'
 play "Night Swim, No Moon" 12; sleep 3
 timeout 20 osascript -e 'tell application "Music" to return {player state as text, player position, name of current track}'
@@ -82,3 +89,11 @@ R player; sleep 1
 R "size?value=medium"; sleep 2; R "size?value=small"; sleep 2; R "size?value=large"; sleep 2
 wait $REC
 ls -la "$OUT"
+sleep 8; ls ~/Library/Logs/DiagnosticReports
+python3 - <<'P'
+import glob,json,os
+for f in glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/Rota*.ips'))[:2]:
+    h,b=open(f).read().split('\n',1); d=json.loads(b); print('CRASH',f,d.get('exception'),d.get('termination'),d.get('asi'))
+    t=d['threads'][d['faultingThread']]
+    for fr in t['frames'][:45]: print('CRASH  ',d['usedImages'][fr['imageIndex']].get('name'),fr.get('symbol'),fr.get('imageOffset'),fr.get('sourceFile',''),fr.get('sourceLine',''))
+P

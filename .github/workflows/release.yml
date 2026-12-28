@@ -35,7 +35,9 @@ jobs:
         run: |
           rm -rf /Applications/Desktune.app; hdiutil attach build/Desktune.dmg -nobrowse
           open /Volumes/Desktune/Desktune.app; sleep 5; screencapture -x /tmp/move.png || true
-          swiftc -O .github/scripts/pointer.swift -o /tmp/pointer; /tmp/pointer click 500 324
+          swiftc -O .github/scripts/pointer.swift -o /tmp/pointer; /tmp/pointer mode >/dev/null; sleep 1
+          # the button is in the middle of the screen, higher or lower with its height
+          W=$(/tmp/pointer mode | awk '/^size/{print $2}'); for y in 324 404; do /tmp/pointer click $((W/2)) $y; sleep .5; done
           sleep 6; pgrep -lf Desktune.app; ls -d /Applications/Desktune.app || echo "NOT MOVED"
           pkill -x Rota || true; hdiutil detach /Volumes/Desktune -force || true
       - name: Publish
