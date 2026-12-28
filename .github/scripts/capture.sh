@@ -16,6 +16,9 @@ DB="$HOME/Library/Application Support/com.apple.TCC/TCC.db"
 NOW=$(date +%s)
 sqlite3 "$DB" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier_type,indirect_object_identifier,flags,last_modified) VALUES ('kTCCServiceAppleEvents','$ID',0,2,3,1,0,'com.apple.Music',0,$NOW);"
 for c in /bin/bash /usr/bin/osascript; do sqlite3 "$DB" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier_type,indirect_object_identifier,flags,last_modified) VALUES ('kTCCServiceAppleEvents','$c',1,2,3,1,0,'com.apple.Music',0,$NOW);"; done
+AGENT=$(ps -axo comm= | grep -m1 hosted-compute-agent); echo "agent: $AGENT"
+sqlite3 "$DB" "SELECT DISTINCT client, client_type FROM access" | head -30
+[ -n "$AGENT" ] && sqlite3 "$DB" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier_type,indirect_object_identifier,flags,last_modified) VALUES ('kTCCServiceAppleEvents','$AGENT',1,2,3,1,0,'com.apple.Music',0,$NOW);"
 killall tccd; sleep 1
 system_profiler SPAudioDataType SPDisplaysDataType | head -40
 
@@ -31,7 +34,11 @@ set z to size of window 1
 return ((item 1 of p) + (item 1 of z) / 2 as integer as text) & " " & ((item 2 of p) + 548 - 0 as integer as text)
 end tell')"
 for dy in 0 -20 -40 -60 -80; do /tmp/pointer click $BX $((BY+dy)); sleep .4; done
+sleep 3; /tmp/pointer click $((BX-187)) $((BY+52)); sleep 2; /tmp/pointer click $((BX-187)) $((BY+52)); sleep 2   # "Not Now"
+( timeout 25 osascript -e 'tell application "Music" to get player state' & )
 sleep 4; screencapture -x "$OUT/01-music.png"
+timeout 15 osascript -e 'tell application "System Events" to tell process "UserNotificationCenter" to click button "Allow" of window 1' || true
+sleep 2; screencapture -x "$OUT/02-music.png"
 for s in night-swim paper-suns blue-line tangerine-radio glass-houseplants; do
   timeout 40 osascript -e "tell application \"Music\" to add POSIX file \"$PWD/demo/$s.m4a\"" ; sleep 1
 done

@@ -8,7 +8,11 @@ if a[1] == "mode" {   // the sharpest display mode this machine offers
     for m in all { print(m.width, m.height, m.pixelWidth, m.pixelHeight) }
     let retina = all.filter { $0.pixelWidth == 2 * $0.width && (1100...1600).contains($0.width) }.max { $0.width < $1.width }
     let plain = all.filter { $0.width <= 1920 }.max { $0.width * $0.height < $1.width * $1.height }
-    if let m = retina ?? plain { print("->", m.width, m.height, m.pixelWidth, CGDisplaySetDisplayMode(d, m, nil).rawValue); sleep(2) }
+    if let m = retina ?? plain { 
+        var c: CGDisplayConfigRef?
+        CGBeginDisplayConfiguration(&c); CGConfigureDisplayWithDisplayMode(c, d, m, nil)
+        print("->", m.width, m.height, m.pixelWidth, CGCompleteDisplayConfiguration(c, .forSession).rawValue); sleep(2)
+     }
     let b = CGDisplayBounds(d); print("size", Int(b.width), Int(b.height))
     exit(0)
 }
