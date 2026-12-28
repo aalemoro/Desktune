@@ -17,7 +17,8 @@
 </p>
 
 <p align="center">
-  🌐 <a href="https://desktune.vercel.app"><strong>desktune.vercel.app</strong></a>, with a widget you can try in the browser
+  🌐 <a href="https://desktune.vercel.app"><strong>desktune.vercel.app</strong></a>, with a widget you can try in the browser<br/>
+  Its sibling is <a href="https://github.com/aalemoro/Deskterm">Deskterm</a>, a terminal at the edge of your screen; the two share a desktop at <a href="https://deskapps.vercel.app">deskapps.vercel.app</a>
 </p>
 
 ---
