@@ -47,17 +47,32 @@ public enum SharedStore {
 
     // MARK: Container
 
-    public static var containerURL: URL {
+    /// Where the app and its widget extension meet.
+    ///
+    /// The App Store build uses the App Group. The direct build must not: it
+    /// isn't signed with a team, so macOS treats the group folder as another
+    /// app's data and asks for permission again after every restart. There,
+    /// both sides use the app's own Application Support folder, which the
+    /// extension may reach through an entitlement (scripts/widget.entitlements).
+    public static let containerURL: URL = {
         let fm = FileManager.default
         let url: URL
-        if let container = fm.containerURL(forSecurityApplicationGroupIdentifier: groupID) {
-            url = container
+        if Bundle.main.object(forInfoDictionaryKey: "DesktuneSharedStorage") as? String == "group",
+           let group = fm.containerURL(forSecurityApplicationGroupIdentifier: groupID) {
+            url = group
         } else {
-            url = fm.homeDirectoryForCurrentUser
-                .appendingPathComponent("Library/Group Containers/\(groupID)", isDirectory: true)
+            url = realHome.appendingPathComponent("Library/Application Support/Desktune/Shared", isDirectory: true)
         }
         try? fm.createDirectory(at: url, withIntermediateDirectories: true)
         return url
+    }()
+
+    /// The user's home folder, also from inside the extension's sandbox.
+    private static var realHome: URL {
+        if let entry = getpwuid(getuid()), let home = entry.pointee.pw_dir {
+            return URL(fileURLWithPath: String(cString: home), isDirectory: true)
+        }
+        return FileManager.default.homeDirectoryForCurrentUser
     }
 
     private static var nowPlayingURL: URL { containerURL.appendingPathComponent("nowplaying.json") }

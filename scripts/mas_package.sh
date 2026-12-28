@@ -36,6 +36,11 @@ done
 echo "▶︎ build…"
 make app
 
+echo "▶︎ dati condivisi nell'App Group…"
+for plist in "$APP/Contents/Info.plist" "$APPEX/Contents/Info.plist"; do
+  /usr/libexec/PlistBuddy -c "Add :DesktuneSharedStorage string group" "$plist"
+done
+
 echo "▶︎ provisioning profiles…"
 cp "$PROFILE_APP"    "$APP/Contents/embedded.provisionprofile"
 cp "$PROFILE_WIDGET" "$APPEX/Contents/embedded.provisionprofile"

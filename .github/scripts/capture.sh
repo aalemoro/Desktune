@@ -100,3 +100,12 @@ for f in glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/Rota*.ip
     t=d['threads'][d['faultingThread']]
     for fr in t['frames'][:45]: print('CRASH  ',d['usedImages'][fr['imageIndex']].get('name'),fr.get('symbol'),fr.get('imageOffset'),fr.get('sourceFile',''),fr.get('sourceLine',''))
 P
+
+echo "CRASH -- permissions asked by the app:"; sqlite3 "$DB" "SELECT service, auth_value FROM access WHERE client LIKE '%aalemoro%'" | sed 's/^/CRASH tcc /'
+ls -la "$HOME/Library/Application Support/Desktune/Shared" | sed 's/^/CRASH shared /'; ls -d "$HOME/Library/Group Containers/"*rota* 2>/dev/null | sed 's/^/CRASH old group folder /'
+codesign -d --entitlements - "$APP/Contents/PlugIns/RotaWidgetExtension.appex" 2>/dev/null | grep -A3 temporary | sed 's/^/CRASH ent /'
+
+# Music closed, then resumed from the widget: its window must not come up
+osascript -e 'tell application "Music" to quit'; sleep 5; R playpause
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 1; echo "CRASH music t=$i $(osascript -e 'tell application "System Events" to get {visible, frontmost} of process "Music"' 2>&1 | cut -c1-60) front=$(osascript -e 'tell application "System Events" to get name of first process whose frontmost is true')"; [ $i = 3 ] && screencapture -x "$OUT/20-resume3.png"; done
+screencapture -x "$OUT/21-resume12.png"; echo "CRASH music $(osascript -e 'tell application "Music" to return {player state as text, name of current track}' 2>&1)"

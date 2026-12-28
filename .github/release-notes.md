@@ -1,8 +1,8 @@
-**Rota is now called Desktune**: the music widget for your Mac desktop.
+**The music widget for your Mac desktop.** Formerly Rota.
 
-- New name everywhere in the app. Your settings carry over; `rota://` commands still work beside `desktune://`.
-- A disk image: open it, drag Desktune into Applications.
-- Opened from the disk image or from Downloads, Desktune offers to move itself into Applications.
-- Universal build for Apple silicon and Intel. macOS 14 or later.
+- Asks for permission once, not after every restart.
+- Pressing play with Music closed starts it quietly, without its window coming up.
+- A new disk image: drag the note into Applications.
+- A `desktune://` link that launched the app could crash it: fixed.
 
-The app is not notarized by Apple yet, so the first time macOS blocks it: System Settings, Privacy & Security, **Open Anyway**.
+For Apple silicon and Intel, macOS 14 or later. The app is not notarized by Apple yet, so the first time macOS blocks it: System Settings, Privacy & Security, **Open Anyway**.

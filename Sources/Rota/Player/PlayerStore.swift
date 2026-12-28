@@ -432,7 +432,7 @@ final class PlayerStore: ObservableObject {
             resumeTarget = (ghostPersistentID, ghostTitle, ghostArtist)
         }
         if !bridge.isMusicRunning {
-            openMusicApp()
+            openMusicApp(hidden: true)
         }
         attemptPlay(remaining: 12)
     }
@@ -522,12 +522,35 @@ final class PlayerStore: ObservableObject {
         setVolume(snapshot.volume + delta)
     }
 
-    func openMusicApp() {
+    /// `hidden` starts Music for playback only: no window, no change of focus.
+    func openMusicApp(hidden: Bool = false) {
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: MusicBridge.musicBundleID) else { return }
-        NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration()) { _, _ in
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = !hidden
+        configuration.hides = hidden
+        let front = NSWorkspace.shared.frontmostApplication
+        NSWorkspace.shared.openApplication(at: url, configuration: configuration) { app, _ in
+            if hidden, let app {
+                DispatchQueue.main.async { [weak self] in self?.keepHidden(app, returningTo: front) }
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
                 self?.pollNow()
             }
+        }
+    }
+
+    /// Music puts its window up a moment after launching, whatever it was
+    /// asked. Hide it again for the first seconds, then leave it alone, so
+    /// opening it from the Dock works as usual.
+    private func keepHidden(_ app: NSRunningApplication, returningTo front: NSRunningApplication?, checks: Int = 40) {
+        guard checks > 0, !app.isTerminated else { return }
+        if !app.isHidden {
+            let tookFocus = app.isActive
+            app.hide()
+            if tookFocus { front?.activate() }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            self?.keepHidden(app, returningTo: front, checks: checks - 1)
         }
     }
 

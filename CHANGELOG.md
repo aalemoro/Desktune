@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.4.1 — 2026-12-28
+
+- 🔓 **Asks once, not after every restart.** The app shared data with its
+  gallery widget through a folder that macOS 15 counts as another app's, and
+  asked for permission each time. It now uses its own folder.
+- 🤫 **Music starts quietly** — pressing play with Music closed no longer puts
+  its window in front of your work.
+- 💿 **The disk image has a window of its own**: drag the note into
+  Applications.
+- 🩹 A `desktune://` link that launched the app could crash it.
+
 ## 2.4.0 — 2026-12-28
 
 - 🏷 **Rota is now Desktune.** Same app, a name that says what it is. The
