@@ -1,12 +1,12 @@
 #!/bin/bash
 #
-# Publishes the current tree to github.com/aalemoro/Rota (run on the Mac).
+# Publishes the current tree to github.com/aalemoro/Desktune (run on the Mac).
 # Keeps the v1 history: the rewrite lands as one commit on top of it.
 #
 set -euo pipefail
 
-REPO_DIR="${1:-$HOME/Developer/Rota}"
-REMOTE="https://github.com/aalemoro/Rota.git"
+REPO_DIR="${1:-$HOME/Developer/Desktune}"
+REMOTE="https://github.com/aalemoro/Desktune.git"
 MSG="${2:-Rota 2.0 — complete rewrite: floating desktop widget, Apple Events bridge, synced lyrics}"
 
 cd "$REPO_DIR"

@@ -80,7 +80,7 @@ out of the Dock.
 
 ### Option 1 — Download
 
-1. Get [**Desktune.dmg**](https://github.com/aalemoro/Rota/releases/latest/download/Desktune.dmg) and open it.
+1. Get [**Desktune.dmg**](https://github.com/aalemoro/Desktune/releases/latest/download/Desktune.dmg) and open it.
 2. Drag **Desktune** into **Applications** and open it.
 3. The build is not notarized yet, so macOS blocks it the first time: **System
    Settings → Privacy & Security → Open Anyway**.
@@ -102,8 +102,8 @@ project, no signing setup, just a Swift package:
 
 ```bash
 # 1. Get the code
-git clone https://github.com/aalemoro/Rota.git
-cd Rota
+git clone https://github.com/aalemoro/Desktune.git
+cd Desktune
 
 # 2. Compile and assemble Desktune.app into ./build
 make app

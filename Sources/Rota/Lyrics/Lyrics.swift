@@ -95,7 +95,7 @@ enum LyricsService {
         var syncedLyrics: String?
     }
 
-    private static let userAgent = "Rota/2.0 (macOS; +https://github.com/aalemoro/Rota)"
+    private static let userAgent = "Desktune/2.4 (macOS; +https://github.com/aalemoro/Desktune)"
 
     static func fetch(_ request: LyricsRequest) async -> LyricsController.State {
         // 1. Disk cache

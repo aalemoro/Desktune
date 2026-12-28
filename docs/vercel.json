@@ -36,7 +36,7 @@
   "redirects": [
     {
       "source": "/download/:file",
-      "destination": "https://github.com/aalemoro/Rota/releases/latest/download/:file",
+      "destination": "https://github.com/aalemoro/Desktune/releases/latest/download/:file",
       "permanent": false
     }
   ]
