@@ -22,3 +22,5 @@ design/logo_1024.png
 
 # Mac App Store signing material (provisioning profiles stay local)
 profiles/
+.vercel
+.env*
